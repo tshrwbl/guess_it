@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Guess-Pong Game Config",
+  "type": "object",
+  "properties": {
+    "baseSpeed": { "type": "number", "minimum": 0 },
+    "bounceElasticity": { "type": "number", "minimum": 0, "maximum": 1 },
+    "slowMotionTriggerMs": { "type": "integer", "minimum": 100 },
+    "slowMotionDurationMs": { "type": "integer", "minimum": 100 },
+    "ballSpeedIncreasePerBounce": { "type": "number", "minimum": 0 },
+    "ai": {
+      "type": "object",
+      "properties": {
+        "easyMissRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mediumMissRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "hardMissRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "streakToChangeLevel": { "type": "integer", "minimum": 1 }
+      },
+      "required": [
+        "easyMissRate",
+        "mediumMissRate",
+        "hardMissRate",
+        "streakToChangeLevel"
+      ]
+    }
+  },
+  "required": [
+    "baseSpeed",
+    "bounceElasticity",
+    "slowMotionTriggerMs",
+    "slowMotionDurationMs",
+    "ballSpeedIncreasePerBounce",
+    "ai"
+  ]
+}

@@ -1,0 +1,176 @@
+[gd_scene load_steps=18 format=3 uid="uid://bufr8nynnqrj"]
+
+[ext_resource type="Script" path="res://Logic/Paddle.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://cgbjbhglgxf0k" path="res://paddle.png" id="2"]
+[ext_resource type="Script" path="res://Logic/Ball.cs" id="4"]
+[ext_resource type="Texture2D" uid="uid://13ht46tyr4ae" path="res://ball.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cim6es185kfto" path="res://separator.png" id="6"]
+[ext_resource type="Script" path="res://Logic/Wall.cs" id="7"]
+[ext_resource type="Script" path="res://Logic/CeilingFloor.cs" id="8"]
+[ext_resource type="Script" path="res://Logic/GameManager.cs" id="9"]
+[ext_resource type="Script" path="res://Logic/InputManager.cs" id="10"]
+[ext_resource type="Script" path="res://Logic/SlowMotionManager.cs" id="11"]
+[ext_resource type="Script" path="res://Logic/AIController.cs" id="12"]
+[ext_resource type="Script" path="res://Logic/TrailRenderer.cs" id="13"]
+[ext_resource type="Script" path="res://Logic/HUD.cs" id="14"]
+[ext_resource type="Script" path="res://Logic/AudioManager.cs" id="15"]
+[ext_resource type="Script" path="res://Logic/PauseMenu.cs" id="16"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(4, 16)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(4, 4)
+
+[sub_resource type="RectangleShape2D" id="3"]
+size = Vector2(10, 200)
+
+[sub_resource type="RectangleShape2D" id="4"]
+size = Vector2(320, 10)
+
+[node name="Pong" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 400.0
+color = Color(0.141176, 0.152941, 0.164706, 1)
+
+[node name="LeftPaddle" type="Area2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(0, 1, 1, 1)
+position = Vector2(67.6285, 192.594)
+script = ExtResource("1")
+IsPlayerControlled = true
+MoveSpeed = 300.0
+
+[node name="Sprite2D" type="Sprite2D" parent="LeftPaddle"]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftPaddle"]
+shape = SubResource("1")
+
+[node name="RightPaddle" type="Area2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 0, 1, 1)
+position = Vector2(563.815, 188.919)
+script = ExtResource("1")
+IsPlayerControlled = false
+MoveSpeed = 300.0
+
+[node name="Sprite2D" type="Sprite2D" parent="RightPaddle"]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightPaddle"]
+shape = SubResource("1")
+
+[node name="Ball" type="Area2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(320.5, 191.124)
+script = ExtResource("4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball"]
+texture = ExtResource("5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball"]
+shape = SubResource("2")
+
+[node name="TrailRenderer" type="Line2D" parent="Ball"]
+unique_name_in_owner = true
+script = ExtResource("13")
+
+[node name="Separator" type="Sprite2D" parent="."]
+position = Vector2(320, 200)
+texture = ExtResource("6")
+
+[node name="LeftWall" type="Area2D" parent="."]
+position = Vector2(-10, 200)
+script = ExtResource("7")
+
+[node name="Collision" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("3")
+
+[node name="RightWall" type="Area2D" parent="."]
+position = Vector2(650, 200)
+script = ExtResource("7")
+
+[node name="Collision" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("3")
+
+[node name="Ceiling" type="Area2D" parent="."]
+position = Vector2(320, -10)
+script = ExtResource("8")
+
+[node name="Collision" type="CollisionShape2D" parent="Ceiling"]
+shape = SubResource("4")
+
+[node name="Floor" type="Area2D" parent="."]
+position = Vector2(320, 410)
+script = ExtResource("8")
+
+[node name="Collision" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("4")
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("9")
+
+[node name="InputManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("10")
+
+[node name="SlowMotionManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("11")
+
+[node name="AIController" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("12")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("14")
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+anchors_left = 0.5
+anchors_top = 0.0
+anchors_right = 0.5
+anchors_bottom = 0.0
+offset_left = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+text = "0 : 0"
+horizontal_alignment = 1
+
+[node name="DifficultyLabel" type="Label" parent="HUD"]
+anchors_right = 0.0
+anchors_bottom = 0.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 150.0
+offset_bottom = 30.0
+text = "AI: Easy"
+
+[node name="StateLabel" type="Label" parent="HUD"]
+anchors_left = 1.0
+anchors_right = 1.0
+anchors_bottom = 0.0
+offset_left = -150.0
+offset_top = 10.0
+offset_bottom = 30.0
+text = "Initializing"
+horizontal_alignment = 2
+
+[node name="AudioManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("15")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("16")
+
+[connection signal="area_entered" from="LeftPaddle" to="LeftPaddle" method="OnAreaEntered"]
+[connection signal="area_entered" from="RightPaddle" to="RightPaddle" method="OnAreaEntered"]
+[connection signal="area_entered" from="LeftWall" to="LeftWall" method="OnWallAreaEntered"]
+[connection signal="area_entered" from="RightWall" to="RightWall" method="OnWallAreaEntered"]
+[connection signal="area_entered" from="Ceiling" to="Ceiling" method="OnAreaEntered"]
+[connection signal="area_entered" from="Floor" to="Floor" method="OnAreaEntered"]

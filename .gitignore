@@ -1,0 +1,47 @@
+# Godot 4 Cache
+.godot/
+*.import
+
+# C#/.NET Build Artifacts
+bin/
+obj/
+*.user
+*.suo
+*.sln.iml
+*.sln.vs/
+
+# IDE
+.idea/
+.vs/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Environment
+.env
+.env.*
+user://
+
+# Build Outputs
+dist/
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Godot Exports
+export/
+exports/
+
+# Logs
+*.log
+logs/
+
+# Temporary Files
+*.tmp
+*~

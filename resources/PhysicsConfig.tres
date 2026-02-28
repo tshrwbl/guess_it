@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PhysicsConfig"]
+
+[resource]
+base_speed = 300.0
+bounce_elasticity = 1.0
+slow_motion_trigger_ms = 300
+slow_motion_duration_ms = 500
+ball_speed_increase_per_bounce = 1.01
+slow_motion_ease_out_duration_ms = 200
+playability_threshold = 1.8

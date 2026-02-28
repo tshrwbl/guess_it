@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="AIConfig"]
+
+[resource]
+easy_miss_rate = 0.25
+medium_miss_rate = 0.5
+hard_miss_rate = 0.7
+streak_to_change_level = 3
